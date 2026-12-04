@@ -1,0 +1,321 @@
+/* ===== الأساسيات ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #F1F7F6;
+  --panel: #FFFFFF;
+  --accent: #0F766E;
+  --text-primary: #163A3B;
+  --text-secondary: #587472;
+  --border: #CFE3DF;
+  --pale-bg: #DDF3EE;
+  
+  --container: 92%;
+  --container-max: 1080px;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Times New Roman", serif;
+  line-height: 1.6;
+  /* مساحة إضافية في الأسفل حتى لا يغطي زر المساعدة المحتوى */
+  padding-bottom: 80px; 
+}
+
+.container {
+  width: var(--container);
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* ===== الترويسة ===== */
+.site-header {
+  background: var(--bg);
+  padding: 20px 0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-tag {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.site-title {
+  margin: 0;
+  font-size: 24px;
+  color: var(--accent);
+  font-weight: 900;
+}
+
+/* ===== زر المساعدة (Fixed) ===== */
+.help-btn {
+  position: fixed;
+  bottom: 20px;
+  inset-inline-end: 20px; /* يمين في RTL، يسار في LTR */
+  background: var(--accent);
+  color: var(--panel);
+  padding: 10px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15px;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+  z-index: 100;
+  transition: background 0.2s;
+}
+
+.help-btn:hover {
+  background: #0d635d;
+}
+
+/* ===== الهيرو ===== */
+.hero {
+  text-align: start;
+  padding: 20px 0 30px;
+}
+
+.hero-eyebrow {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+
+.hero-title {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.hero-text {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+/* ===== صندوق البرنامج (Scrollable + Sticky Header) ===== */
+.schedule-section {
+  margin-bottom: 40px;
+}
+
+.schedule-box {
+  height: 300px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.schedule-header {
+  position: sticky;
+  top: 0;
+  background: var(--accent);
+  color: var(--panel);
+  padding: 16px 20px;
+  z-index: 10;
+}
+
+.schedule-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.schedule-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* تخصيص شريط التمرير */
+.schedule-list::-webkit-scrollbar {
+  width: 6px;
+}
+.schedule-list::-webkit-scrollbar-track {
+  background: var(--pale-bg);
+}
+.schedule-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 6px;
+}
+
+.session-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--pale-bg);
+}
+
+.session-row:last-child {
+  border-bottom: none;
+}
+
+.session-info h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.session-info p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.session-time {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--accent);
+  direction: ltr; /* لضمان ظهور الوقت بشكل صحيح */
+  flex-shrink: 0;
+  margin-inline-start: 16px; /* مسافة بين الوقت والنص */
+}
+
+/* ===== صف الشركاء (Horizontal Scroll) ===== */
+.partners-section {
+  margin-bottom: 40px;
+}
+
+.partners-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0 0 16px;
+  text-align: start;
+}
+
+/* الحاوية التي تخفي الزيادة وتسمح بالتمرير */
+.partners-scroll-container {
+  overflow-x: auto;
+  padding-bottom: 10px; /* مساحة لشريط التمرير */
+  /* التأكد من أن التمرير لا يوسع الصفحة */
+  max-width: 100%; 
+}
+
+/* المسار الذي يحتوي على الشركاء بعرض ثابت 1218px */
+.partners-track {
+  display: flex;
+  gap: 12px;
+  width: 1218px; 
+  min-width: 1218px;
+}
+
+.partner {
+  background: var(--pale-bg);
+  color: var(--accent);
+  padding: 20px 30px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 16px;
+  flex: 1;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* تخصيص شريط التمرير الأفقي */
+.partners-scroll-container::-webkit-scrollbar {
+  height: 8px;
+}
+.partners-scroll-container::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-radius: 8px;
+}
+.partners-scroll-container::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+
+/* ===== قسم التحضير والمساعدة ===== */
+.prep-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.prep-card,
+.help-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.prep-card h3,
+.help-card h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.prep-card p,
+.help-card p {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ===== التذييل ===== */
+.site-footer {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  background: var(--bg);
+}
+
+/* ===== التجاوب (Responsive) ===== */
+@media (max-width: 800px) {
+  .prep-section {
+    grid-template-columns: 1fr;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .site-title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .schedule-header {
+    padding: 12px 16px;
+  }
+  
+  .session-row {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+  
+  .session-time {
+    margin-inline-start: 0;
+  }
+}
